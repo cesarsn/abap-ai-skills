@@ -16,7 +16,8 @@ This skill helps me to implement a RAP Read-Only API, ensuring that the generate
     - Create required CDS Basic Views: (`ZR_<root_entity>`, `ZR_<ChildEntity_1>`, `ZR_<ChildEntity_2>`,...). At least one Basic View is required for the root entity, and additional Basic Views can be created for child entities as needed.
     - Create CDS Projection Views (`ZC_<entity>`) based on the Basic Views. Ensure that root entity is included in the Projection Views, and child entities are included as needed.
   - If the user prefer to expose a CDS View:
-    - Create CDS Consumption Views (`ZC_<entity>`).
+    - If the user ask to expose a database table, create a CDS Interface View (`ZI_<entity>`) based on the database table. If the user ask to expose a CDS View, consider this as the Interface View.
+    - Create CDS Consumption Views (`ZC_<entity>`) based on the Interface View. 
 - In the consumption/projection views (`ZC_<entity>`), do not include any @UI annotations or create metadata extensions for @UI annotations, as this is a read-only API.
 - As a default, create Service Definition (`ZAPI_<service>`) exposing Projection/Consumption Views (`ZC_<entity>`), unless the user indicates that he/she prefer to reuse an existing Service Definition.
 - If you create a service definition, create a Service Binding (`ZSB_<service>`) for the Service Definition.
